@@ -134,6 +134,10 @@ with st.sidebar:
             st.error("Please upload at least one document.")
         else:
             try:
+                # Set environment variables explicitly to prevent LangChain fallback conflicts
+                os.environ["GOOGLE_API_KEY"] = api_key.strip()
+                os.environ["GEMINI_API_KEY"] = api_key.strip()
+
                 # Validate API key
                 with st.spinner("Validating API Key..."):
                     valid_key = validate_api_key(api_key)
@@ -227,6 +231,10 @@ if prompt := st.chat_input("Ask a question about your documents..."):
     else:
         with st.chat_message("assistant"):
             try:
+                # Set environment variables explicitly to prevent LangChain fallback conflicts
+                os.environ["GOOGLE_API_KEY"] = api_key.strip()
+                os.environ["GEMINI_API_KEY"] = api_key.strip()
+
                 # Query progress indicator
                 progress_bar = st.progress(0, text="Connecting to database...")
 

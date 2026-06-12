@@ -29,6 +29,8 @@ def validate_api_key(api_key: str) -> bool:
     try:
         # Re-configure the API key for the general sdk
         genai.configure(api_key=api_key.strip())
+        os.environ["GOOGLE_API_KEY"] = api_key.strip()
+        os.environ["GEMINI_API_KEY"] = api_key.strip()
         # Attempt to make a simple request to list models to verify API key
         # If the key is invalid, this will raise a Google API error
         _ = genai.list_models()
