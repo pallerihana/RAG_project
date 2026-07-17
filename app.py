@@ -7,9 +7,10 @@ from utils.embeddings import EmbeddingManager
 from utils.vector_store import VectorStoreManager
 from utils.rag_chain import RAGChainManager
 
-# Define directories
-DATA_DIR = "data"
-VECTOR_DB_DIR = "vector_db"
+# Define directories using absolute paths relative to the script's location
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(SCRIPT_DIR, "data")
+VECTOR_DB_DIR = os.path.join(SCRIPT_DIR, "vector_db")
 
 # Create directories if they do not exist
 os.makedirs(DATA_DIR, exist_ok=True)
